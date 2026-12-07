@@ -123,7 +123,7 @@ NEXT_PUBLIC_BASE_PATH=/josrestaurant.github.io
 │   ├── data/
 │   │   ├── menu.ts            # ALL menu items, categories, and prices
 │   │   ├── site.ts            # ALL business/contact details
-│   │   └── content.ts         # Story, gallery, testimonials
+│   │   └── content.ts         # Story and gallery content
 │   └── lib/qr.ts              # Branded QR SVG/PNG generation
 ├── .github/workflows/
 │   └── deploy-pages.yml       # Static build + GitHub Pages deployment
@@ -240,9 +240,9 @@ Then update references in:
 
 Initial photo sources are listed in [IMAGE_CREDITS.md](IMAGE_CREDITS.md). These are illustrative placeholders, not photos of Jo's actual dishes or team.
 
-### 5. Testimonials — `src/data/content.ts`
+### 5. Testimonials
 
-The included guest stories are clearly labelled as samples in the UI. Replace them with verified reviews and remove the `sample` note in `src/components/sections/testimonials.tsx`.
+Sample guest stories have been removed. Add a testimonials section only after Jo's has supplied verified reviews that can be published with permission.
 
 ### 6. Domain
 
@@ -411,7 +411,7 @@ The workflow sets `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_BASE_PATH` for this pr
 - [x] Integrate the supplied Jo's logo
 - [ ] Replace food, team, and interior photography
 - [ ] Confirm every menu item and price
-- [ ] Replace sample testimonials with verified reviews
+- [ ] Add verified guest testimonials when available
 - [ ] Confirm TikTok and Facebook handles
 - [ ] Set the production `NEXT_PUBLIC_SITE_URL`
 - [ ] Regenerate PWA icons if the logo changed
