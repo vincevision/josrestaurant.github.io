@@ -6,6 +6,7 @@ import { JoLogo } from "@/components/logo";
 import { PatternDivider } from "@/components/pattern";
 import { createBrandedQrSvg, downloadBlob, downloadSvgPng, svgDataUrl } from "@/lib/qr";
 import { siteConfig } from "@/data/site";
+import { withBasePath } from "@/lib/path";
 
 type CardSize = "a6" | "a5";
 
@@ -39,7 +40,7 @@ export function QrStudio({
     if (sheet) params.set("sheet", "tables");
     if (cardSize === "a5") params.set("card", "a5");
     const query = params.toString();
-    window.history.replaceState(null, "", `/qr${query ? `?${query}` : ""}`);
+    window.history.replaceState(null, "", `${withBasePath("/qr/")}${query ? `?${query}` : ""}`);
     document.body.classList.toggle("print-mode-single", !sheet);
     document.body.classList.toggle("print-mode-sheet", sheet);
     return () => document.body.classList.remove("print-mode-single", "print-mode-sheet");

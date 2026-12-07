@@ -1,5 +1,5 @@
 import { ArrowUpRight, Leaf, Flame } from "lucide-react";
-import Image from "next/image";
+import { BaseImage as Image } from "@/components/base-image";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { SplitText } from "@/components/split-text";

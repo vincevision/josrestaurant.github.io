@@ -30,12 +30,24 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-### Production
+### Production static build
 
 ```bash
 npm run build
 npm run start
 ```
+
+`npm run build` exports the site to `out/`. `npm run start` serves that folder locally on port 3000.
+
+For GitHub Pages, set both environment variables before building:
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://vincevision.github.io/josrestaurant.github.io \
+NEXT_PUBLIC_BASE_PATH=/josrestaurant.github.io \
+npm run build
+```
+
+To preview that project-path export locally, run `NEXT_PUBLIC_BASE_PATH=/josrestaurant.github.io npm run start` and open `http://localhost:3000/josrestaurant.github.io/`.
 
 ### Checks
 
@@ -52,17 +64,18 @@ npm run build
 Create `.env.local` from `.env.example`:
 
 ```env
-NEXT_PUBLIC_SITE_URL=https://your-restaurant-domain.co.ke
+NEXT_PUBLIC_SITE_URL=https://vincevision.github.io/josrestaurant.github.io
+NEXT_PUBLIC_BASE_PATH=/josrestaurant.github.io
 ```
 
-Use the public origin only, with no trailing slash. This value is used for:
+`NEXT_PUBLIC_SITE_URL` is the full public origin, including any project path, with no trailing slash. It is used for:
 
 - Canonical metadata and Open Graph URLs
 - Restaurant JSON-LD
 - Sitemap and robots.txt
 - Every QR code generated at `/qr`
 
-The fallback is `https://josrestaurant.github.io`. Change the environment variable and redeploy after connecting a custom domain.
+`NEXT_PUBLIC_BASE_PATH` is the GitHub Pages project path. Leave it empty for Vercel or a custom root domain. Change both values and redeploy after connecting a custom domain.
 
 ---
 
@@ -98,7 +111,6 @@ The fallback is `https://josrestaurant.github.io`. Change the environment variab
 │   │   ├── qr/                # QR studio
 │   │   ├── globals.css
 │   │   ├── layout.tsx         # Metadata, fonts, JSON-LD
-│   │   ├── opengraph-image.tsx
 │   │   ├── icon.svg
 │   │   ├── robots.ts
 │   │   └── sitemap.ts
@@ -113,6 +125,9 @@ The fallback is `https://josrestaurant.github.io`. Change the environment variab
 │   │   ├── site.ts            # ALL business/contact details
 │   │   └── content.ts         # Story, gallery, testimonials
 │   └── lib/qr.ts              # Branded QR SVG/PNG generation
+├── .github/workflows/
+│   └── deploy-pages.yml       # Static build + GitHub Pages deployment
+├── scripts/serve.mjs          # Local preview for the exported out/ folder
 ├── .env.example
 ├── IMAGE_CREDITS.md
 ├── next.config.ts
@@ -327,7 +342,7 @@ When deploying changes that affect cached assets, bump `CACHE_VERSION` in `publi
 ## SEO included
 
 - Next.js metadata and canonical URLs
-- Open Graph image generated at `/opengraph-image`
+- Static Open Graph image at `/images/og-image.png`
 - Twitter large-image card
 - Restaurant JSON-LD with cuisine, address, hours, phone, and menu URL
 - `sitemap.xml`
@@ -358,16 +373,33 @@ The mandatory first-visit homepage intro intentionally delays the reveal for rou
 
 ---
 
+## Deploy to GitHub Pages
+
+The included workflow at `.github/workflows/deploy-pages.yml` exports the site and publishes it with GitHub's official Pages actions. It attempts to enable Pages automatically; if repository permissions block that one-time API call, use the manual setting below.
+
+1. Push the workflow to `main` or the active deployment branch.
+2. In the repository, open **Settings → Pages → Build and deployment**.
+3. Set **Source** to **GitHub Actions**.
+4. Run the **Deploy Jo's site to GitHub Pages** workflow, or push a new commit.
+5. Follow the deployment link in the Actions run once it finishes.
+
+The live URL for this repository is:
+
+`https://vincevision.github.io/josrestaurant.github.io/`
+
+The workflow sets `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_BASE_PATH` for this project. Update those two values in the workflow if the repository is renamed or moved to a custom domain.
+
 ## Deploy to Vercel
 
 1. Push this repository to GitHub.
 2. In Vercel, choose **Add New → Project** and import the repository.
 3. Select the **Next.js** framework preset.
-4. Add `NEXT_PUBLIC_SITE_URL` in Project Settings → Environment Variables.
-5. Deploy.
-6. Add the custom domain in Vercel.
-7. Update `NEXT_PUBLIC_SITE_URL` to the final domain and redeploy.
-8. Visit `/qr`, print a test card, and scan it from a phone.
+4. Set `NEXT_PUBLIC_SITE_URL` in Project Settings → Environment Variables.
+5. Leave `NEXT_PUBLIC_BASE_PATH` empty for the root domain.
+6. Deploy.
+7. Add the custom domain in Vercel.
+8. Update `NEXT_PUBLIC_SITE_URL` to the final domain and redeploy.
+9. Visit `/qr`, print a test card, and scan it from a phone.
 
 `vercel.json` is included with the Next.js preset and Nairobi region (`nbo1`).
 

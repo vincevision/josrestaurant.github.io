@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { JoLogo } from "@/components/logo";
+import { withBasePath } from "@/lib/path";
 
 const CRITICAL_ASSETS = [
   "/images/hero-feast.webp",
   "/images/chef-kitchen.webp",
   "/images/jollof-rice.webp",
-];
+].map(withBasePath);
 
 type Phase = "checking" | "drawing" | "filled" | "revealing" | "done";
 

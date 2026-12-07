@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { BaseImage as Image } from "@/components/base-image";
 import { useEffect, useRef } from "react";
 
 type ParallaxImageProps = {

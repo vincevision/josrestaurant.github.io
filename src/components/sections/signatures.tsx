@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import Image from "next/image";
+import { BaseImage as Image } from "@/components/base-image";
 import Link from "next/link";
 import { useRef } from "react";
 import { Reveal } from "@/components/reveal";
