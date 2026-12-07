@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function MenuPage() {
   return (
-    <Suspense fallback={<main id="main-content" className="min-h-[100svh] bg-[#FFF8EC] p-6 text-[#0B3D2E]">Loading the menu…</main>}>
+    <Suspense fallback={<main id="main-content" className="min-h-[100svh] bg-surface p-6 text-brand-ink">Loading the menu…</main>}>
       <MenuRoute />
     </Suspense>
   );

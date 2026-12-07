@@ -13,14 +13,14 @@ export function Gallery() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   return (
-    <section id="gallery" className="bg-[#FFF8EC] py-20 sm:py-28">
+    <section id="gallery" className="bg-surface py-20 sm:py-28">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <Reveal><p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#C8102E]">A look inside</p></Reveal>
-            <SplitText text="Come for the food. Stay for the feeling." className="mt-4 max-w-4xl font-display text-[clamp(2.6rem,5.8vw,5.4rem)] leading-[0.97] tracking-[-0.045em] text-[#0B3D2E]" />
+            <Reveal><p className="text-xs font-semibold uppercase tracking-[0.26em] text-red">A look inside</p></Reveal>
+            <SplitText text="Come for the food. Stay for the feeling." className="mt-4 max-w-4xl font-display text-[clamp(2.6rem,5.8vw,5.4rem)] leading-[0.97] tracking-[-0.045em] text-brand-ink" />
           </div>
-          <Reveal delay={0.12}><p className="max-w-xs text-sm leading-relaxed text-[#161616]/60">Colour, craft, and a table full of good things. Tap any photo to take a closer look.</p></Reveal>
+          <Reveal delay={0.12}><p className="max-w-xs text-sm leading-relaxed text-ink/60">Colour, craft, and a table full of good things. Tap any photo to take a closer look.</p></Reveal>
         </div>
 
         <div className="mt-10 columns-2 gap-3 sm:gap-4 lg:columns-4">
@@ -29,11 +29,11 @@ export function Gallery() {
               <button
                 type="button"
                 onClick={() => setActiveIndex(index)}
-                className={`group relative block w-full overflow-hidden rounded-2xl bg-[#0B3D2E]/10 ${image.className}`}
+                className={`group relative block w-full overflow-hidden rounded-2xl bg-brand-section/10 ${image.className}`}
                 aria-label={`Open photo: ${image.alt}`}
               >
                 <Image src={image.src} alt={image.alt} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
-                <span className="absolute inset-0 bg-[#0B3D2E]/0 transition-colors duration-300 group-hover:bg-[#0B3D2E]/20" />
+                <span className="absolute inset-0 bg-brand-section/0 transition-colors duration-300 group-hover:bg-brand-section/20" />
               </button>
             </Reveal>
           ))}

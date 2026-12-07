@@ -5,6 +5,9 @@ import "@fontsource-variable/fraunces/wght-italic.css";
 import "./globals.css";
 import { siteConfig } from "@/data/site";
 import { withBasePath } from "@/lib/path";
+import { ThemeProvider } from "@/components/theme-provider";
+
+const themeInitScript = `(function(){try{var stored=localStorage.getItem('jos-theme');var theme=stored==='light'||stored==='dark'?stored:(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=theme;document.documentElement.style.colorScheme=theme;}catch(e){document.documentElement.dataset.theme='light';}})();`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -53,7 +56,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: "#0B3D2E",
-  colorScheme: "light",
+  colorScheme: "light dark",
 };
 
 const restaurantSchema = {
@@ -92,14 +95,19 @@ const restaurantSchema = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-KE">
+    <html lang="en-KE" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
-        <a href="#main-content" className="skip-link">Skip to content</a>
-        {children}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantSchema) }}
-        />
+        <ThemeProvider>
+          <a href="#main-content" className="skip-link">Skip to content</a>
+          {children}
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantSchema) }}
+          />
+        </ThemeProvider>
       </body>
     </html>
   );

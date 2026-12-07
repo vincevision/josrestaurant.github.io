@@ -41,7 +41,7 @@ export default function GalleryLightbox({
 
   return (
     <motion.div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#161616]/95 p-4 sm:p-10"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-ink/95 p-4 sm:p-10"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -50,13 +50,13 @@ export default function GalleryLightbox({
       aria-label="Photo gallery"
       onClick={onClose}
     >
-      <button ref={closeButton} type="button" onClick={onClose} aria-label="Close gallery" className="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:bg-white hover:text-[#161616] sm:right-8 sm:top-8">
+      <button ref={closeButton} type="button" onClick={onClose} aria-label="Close gallery" className="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:bg-surface-raised hover:text-ink sm:right-8 sm:top-8">
         <X size={22} />
       </button>
-      <button type="button" onClick={(event) => { event.stopPropagation(); previous(); }} aria-label="Previous photo" className="absolute left-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:bg-white hover:text-[#161616] sm:left-8">
+      <button type="button" onClick={(event) => { event.stopPropagation(); previous(); }} aria-label="Previous photo" className="absolute left-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:bg-surface-raised hover:text-ink sm:left-8">
         <ChevronLeft size={24} />
       </button>
-      <button type="button" onClick={(event) => { event.stopPropagation(); next(); }} aria-label="Next photo" className="absolute right-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:bg-white hover:text-[#161616] sm:right-8">
+      <button type="button" onClick={(event) => { event.stopPropagation(); next(); }} aria-label="Next photo" className="absolute right-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-white transition-colors hover:bg-surface-raised hover:text-ink sm:right-8">
         <ChevronRight size={24} />
       </button>
 
