@@ -28,25 +28,3 @@ export const galleryImages = [
   { src: "/images/feast-table.webp", alt: "A table filled with shared African dishes", className: "aspect-[3/4]" },
   { src: "/images/skewers.webp", alt: "Freshly grilled skewers with vegetables", className: "aspect-square" },
 ];
-
-/** Replace these sample stories with verified guest reviews before launch. */
-export const testimonials = [
-  {
-    quote: "The Ndolé tastes like a Sunday at my grandmother's house. Rich, generous, and full of flavour.",
-    name: "Wanjiku M.",
-    detail: "Nairobi guest",
-    sample: true,
-  },
-  {
-    quote: "Poulet DG done properly — sweet plantain, tender chicken, and a sauce you want to finish with bread.",
-    name: "Jean-Paul N.",
-    detail: "Cameroonian guest",
-    sample: true,
-  },
-  {
-    quote: "Beautiful food, warm people, and the kind of hospitality that makes you plan your next visit before leaving.",
-    name: "Amina O.",
-    detail: "Lavington local",
-    sample: true,
-  },
-];
