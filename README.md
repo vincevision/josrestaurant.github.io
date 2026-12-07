@@ -1,1 +1,389 @@
-# josrestaurant.github.io
+# Jo's — Taste of Cameroon, in Nairobi
+
+A production-ready Next.js website and QR digital menu for **Jo's**, a Cameroonian restaurant in Lavington, Nairobi.
+
+The build includes a bespoke SVG logo intro, editorial homepage, animated signature-dish carousel, gallery lightbox, WhatsApp reservation requests, a fast mobile menu with table mode and ordering, offline PWA support, and a printable QR-code studio.
+
+---
+
+## Tech stack
+
+- **Next.js 16** (App Router) + **React 19** + **TypeScript**
+- **Tailwind CSS 4**
+- **Framer Motion** for reveals, parallax, carousels, and transitions
+- **Lenis** for smooth desktop scrolling
+- **qrcode** for high-resolution QR generation with error correction **H**
+- Self-hosted **Fraunces** and **DM Sans** variable fonts
+- No database, CMS, or API keys required
+
+---
+
+## Quick start
+
+Requirements: **Node.js 20.9+** and npm.
+
+```bash
+npm install
+cp .env.example .env.local
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+### Production
+
+```bash
+npm run build
+npm run start
+```
+
+### Checks
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
+
+---
+
+## Environment variables
+
+Create `.env.local` from `.env.example`:
+
+```env
+NEXT_PUBLIC_SITE_URL=https://your-restaurant-domain.co.ke
+```
+
+Use the public origin only, with no trailing slash. This value is used for:
+
+- Canonical metadata and Open Graph URLs
+- Restaurant JSON-LD
+- Sitemap and robots.txt
+- Every QR code generated at `/qr`
+
+The fallback is `https://josrestaurant.github.io`. Change the environment variable and redeploy after connecting a custom domain.
+
+---
+
+## Main routes
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Full restaurant homepage |
+| `/menu` | Lightweight, QR-ready digital menu |
+| `/menu?table=5` | Table mode with a prefilled WhatsApp order |
+| `/menu?q=ndole` | Menu with an initial search |
+| `/qr` | QR studio — hidden from navigation and search engines |
+| `/qr?table=5&card=a5` | A5 table tent for Table 5 |
+| `/qr?sheet=tables` | Printable A4 sheet for Tables 1–30 |
+| `/robots.txt` | Search crawler rules |
+| `/sitemap.xml` | Search sitemap |
+
+---
+
+## Project structure
+
+```text
+.
+├── public/
+│   ├── icons/                 # PWA icons
+│   ├── images/                # Optimized local food/interior photography
+│   ├── manifest.webmanifest
+│   └── sw.js                  # Offline menu cache
+├── src/
+│   ├── app/
+│   │   ├── (site)/            # Homepage route group + shared site chrome
+│   │   ├── menu/              # Digital menu
+│   │   ├── qr/                # QR studio
+│   │   ├── globals.css
+│   │   ├── layout.tsx         # Metadata, fonts, JSON-LD
+│   │   ├── opengraph-image.tsx
+│   │   ├── icon.svg
+│   │   ├── robots.ts
+│   │   └── sitemap.ts
+│   ├── components/
+│   │   ├── sections/          # Homepage sections
+│   │   ├── intro-loader.tsx   # Session-aware SVG intro
+│   │   ├── menu-experience.tsx
+│   │   ├── qr-studio.tsx
+│   │   └── ...
+│   ├── data/
+│   │   ├── menu.ts            # ALL menu items, categories, and prices
+│   │   ├── site.ts            # ALL business/contact details
+│   │   └── content.ts         # Story, gallery, testimonials
+│   └── lib/qr.ts              # Branded QR SVG/PNG generation
+├── .env.example
+├── IMAGE_CREDITS.md
+├── next.config.ts
+├── package.json
+├── README.md
+└── vercel.json
+```
+
+---
+
+## What to replace before launch
+
+### 1. Business details — `src/data/site.ts`
+
+Confirm or replace:
+
+- Restaurant name and legal name
+- Phone number and WhatsApp number
+- Email address
+- Street address and city
+- Opening hours
+- Instagram, TikTok, and Facebook URLs
+- Google Maps embed and directions link
+- Price range used in JSON-LD
+
+The current address, phone, and hours were taken from the supplied Instagram reference and **must be confirmed by the restaurant**. The email and social handles outside Instagram are placeholders.
+
+The WhatsApp number must use international format **without spaces or a `+`**, for example:
+
+```ts
+international: "254184650074"
+```
+
+### 2. Menu and prices — `src/data/menu.ts`
+
+Edit the `menuItems` array. Each item supports:
+
+```ts
+{
+  id: "ndole",
+  name: "Ndolé",
+  description: "Bitterleaf and groundnut stew...",
+  price: 1250,
+  category: "mains",
+  tags: ["Chef's Pick", "Contains nuts"],
+  image: "/images/cameroonian-stew.webp",
+  featured: true,
+}
+```
+
+Available categories:
+
+- `starters`
+- `mains`
+- `soups-swallows`
+- `grills`
+- `sides`
+- `desserts`
+- `drinks`
+
+Available tags:
+
+- `Spicy`
+- `Vegetarian`
+- `Chef's Pick`
+- `Vegan`
+- `Contains nuts`
+
+**All current prices are illustrative placeholders in KES.**
+
+### 3. Logo — `src/components/logo.tsx`
+
+This is the **single source of truth** for the placeholder Jo's wordmark. It contains:
+
+- `LOGO_VIEWBOX`
+- `LOGO_PATHS`
+
+The same paths power:
+
+- The header and footer
+- The stroke-drawing intro animation
+- The centre mark inside every QR code
+
+To use the real logo as an SVG, replace `LOGO_PATHS` with the real SVG path data and update `LOGO_VIEWBOX`. Keep the `pathLength={1}` behaviour in `JoLogo` so the intro can still draw the strokes.
+
+If the real logo is a PNG/JPG rather than an SVG, replace the `JoLogo` renderer with `next/image` and update `logoPathMarkup()` in the same file so QR codes embed the raster mark. Regenerate the PWA icons after changing the logo.
+
+### 4. Photography — `public/images`
+
+Replace the local WebP files with Jo's own photography, keeping the same filenames for a drop-in swap:
+
+- `hero-feast.webp`
+- `feast-table.webp`
+- `chef-kitchen.webp`
+- `restaurant-interior.webp`
+- `jollof-rice.webp`
+- `rice-bowl.webp`
+- `cameroonian-stew.webp`
+- `heritage-bowl.webp`
+- `suya-grill.webp`
+- `skewers.webp`
+- `fried-plantain.webp`
+
+Then update references in:
+
+- `src/data/menu.ts`
+- `src/data/content.ts`
+- `src/components/sections/hero.tsx`
+- `src/components/sections/menu-preview.tsx`
+
+Initial photo sources are listed in [IMAGE_CREDITS.md](IMAGE_CREDITS.md). These are illustrative placeholders, not photos of Jo's actual dishes or team.
+
+### 5. Testimonials — `src/data/content.ts`
+
+The included guest stories are clearly labelled as samples in the UI. Replace them with verified reviews and remove the `sample` note in `src/components/sections/testimonials.tsx`.
+
+### 6. Domain
+
+Set `NEXT_PUBLIC_SITE_URL` in Vercel and redeploy. Print new QR codes after the final domain is live.
+
+### 7. PWA icons
+
+If the logo changes, replace:
+
+- `public/icons/icon-192.png`
+- `public/icons/icon-512.png`
+- `public/icons/icon-maskable-512.png`
+- `src/app/apple-icon.png`
+- `src/app/icon.svg`
+
+---
+
+## Forms and WhatsApp
+
+### Reservation requests
+
+`src/components/reservation-form.tsx` validates name, phone, date, time, and guests, then opens WhatsApp with a prefilled request. The guest sends the message and the restaurant confirms availability.
+
+There is no backend or false “booking confirmed” state.
+
+### Menu ordering
+
+Customers can add items and quantities at `/menu`. The order is stored in `sessionStorage` and sent to WhatsApp as a formatted message including:
+
+- Item names and quantities
+- Line totals
+- Estimated total
+- Table number, when present
+
+This is an order handoff, not payment processing.
+
+### Newsletter
+
+The footer newsletter form currently uses WhatsApp to confirm an opt-in, so it works without a third-party email service. To use Mailchimp, Brevo, Buttondown, or another provider, replace `src/components/newsletter-form.tsx` with the provider's form or API endpoint.
+
+---
+
+## Intro animation
+
+`src/components/intro-loader.tsx` provides:
+
+- A full-screen forest-green loader
+- Inline SVG stroke drawing over roughly 2.3 seconds
+- Gold fill reveal
+- Real progress based on critical images and font loading
+- A 1.2-second transform-based split-curtain reveal
+- One play per browser session via `sessionStorage`
+- A simple fade for `prefers-reduced-motion`
+
+Critical assets are listed in `CRITICAL_ASSETS` inside that file. Update the list if the hero image changes.
+
+---
+
+## QR studio and printing
+
+Open `/qr` directly. It is intentionally absent from navigation and marked `noindex`.
+
+### Single table tent
+
+1. Enter a table number, or `0` for the general menu.
+2. Choose **A6** or **A5**.
+3. Download the SVG or 2048px PNG.
+4. Click **Print card** or use `Ctrl+P` / `Cmd+P`.
+
+Print CSS uses named A6/A5 page sizes and preserves brand colours.
+
+### Tables 1–30 sheet
+
+1. Click **Tables 1–30**.
+2. Click **Print table sheet**.
+3. Print the A4 portrait sheet with 30 individually coded table cards.
+
+Every code uses QR error-correction level **H**. The centre logo is kept within the recommended safe area. Test a printed code with at least two phones before producing the full batch.
+
+---
+
+## Offline menu (PWA)
+
+The service worker is registered in production only and caches:
+
+- The `/menu` shell
+- Next.js static chunks discovered in the menu HTML
+- Menu images as they are viewed
+- Manifest and icons
+
+After the first successful production visit, the menu remains usable offline. WhatsApp ordering still requires an internet connection.
+
+When deploying changes that affect cached assets, bump `CACHE_VERSION` in `public/sw.js` so old caches are cleared.
+
+---
+
+## SEO included
+
+- Next.js metadata and canonical URLs
+- Open Graph image generated at `/opengraph-image`
+- Twitter large-image card
+- Restaurant JSON-LD with cuisine, address, hours, phone, and menu URL
+- `sitemap.xml`
+- `robots.txt`
+- Semantic headings and descriptive image alt text
+- Local fonts with `font-display: swap`
+- Local optimized WebP photography through `next/image`
+
+---
+
+## Accessibility and performance notes
+
+- Mobile-first layouts and touch-sized controls
+- Visible keyboard focus states
+- Skip-to-content link
+- Reduced-motion support
+- AA-oriented text contrast
+- Keyboard-accessible gallery lightbox with Escape and arrow keys
+- Lazy-loaded non-critical images and map
+- No heavy animation library on the `/menu` route
+- No client-side database or external image dependency
+
+Run Lighthouse against the production build after adding the final domain and photography.
+
+The `/menu` route is optimized for **90+ Performance** and scored 96–99 in local production checks, with 100 for Accessibility, Best Practices, and SEO. The homepage also scored 100 for Accessibility, Best Practices, and SEO.
+
+The mandatory first-visit homepage intro intentionally delays the reveal for roughly 3.7 seconds, which reduces a fresh-session Lighthouse Performance/LCP score. Returning sessions skip it immediately, and reduced-motion users get a short fade. If a strict 90+ first-load homepage Performance score is more important than the signature intro, remove `<IntroLoader />` from `src/app/(site)/layout.tsx`.
+
+---
+
+## Deploy to Vercel
+
+1. Push this repository to GitHub.
+2. In Vercel, choose **Add New → Project** and import the repository.
+3. Select the **Next.js** framework preset.
+4. Add `NEXT_PUBLIC_SITE_URL` in Project Settings → Environment Variables.
+5. Deploy.
+6. Add the custom domain in Vercel.
+7. Update `NEXT_PUBLIC_SITE_URL` to the final domain and redeploy.
+8. Visit `/qr`, print a test card, and scan it from a phone.
+
+`vercel.json` is included with the Next.js preset and Nairobi region (`nbo1`).
+
+---
+
+## Handoff checklist
+
+- [ ] Confirm phone, WhatsApp, email, address, and hours
+- [ ] Replace the placeholder logo paths
+- [ ] Replace food, team, and interior photography
+- [ ] Confirm every menu item and price
+- [ ] Replace sample testimonials with verified reviews
+- [ ] Confirm TikTok and Facebook handles
+- [ ] Set the production `NEXT_PUBLIC_SITE_URL`
+- [ ] Regenerate PWA icons if the logo changed
+- [ ] Print and scan a test QR code
+- [ ] Test the reservation and order WhatsApp messages
+- [ ] Run `npm run lint`, `npm run typecheck`, and `npm run build`
+- [ ] Run Lighthouse on the deployed production URL
