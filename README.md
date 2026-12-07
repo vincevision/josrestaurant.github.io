@@ -200,20 +200,20 @@ Available tags:
 
 ### 3. Logo — `src/components/logo.tsx`
 
-This is the **single source of truth** for the placeholder Jo's wordmark. It contains:
+This is the **single source of truth** for the approved Jo's wordmark, vectorized from the supplied PNG. It contains:
 
+- `LOGO_WIDTH` and `LOGO_HEIGHT`
 - `LOGO_VIEWBOX`
 - `LOGO_PATHS`
 
 The same paths power:
 
-- The header and footer
+- The header, footer, menu, and 404 page
 - The stroke-drawing intro animation
 - The centre mark inside every QR code
+- The favicon, PWA icons, Apple icon, and Open Graph image
 
-To use the real logo as an SVG, replace `LOGO_PATHS` with the real SVG path data and update `LOGO_VIEWBOX`. Keep the `pathLength={1}` behaviour in `JoLogo` so the intro can still draw the strokes.
-
-If the real logo is a PNG/JPG rather than an SVG, replace the `JoLogo` renderer with `next/image` and update `logoPathMarkup()` in the same file so QR codes embed the raster mark. Regenerate the PWA icons after changing the logo.
+To replace the logo, update `LOGO_PATHS`, `LOGO_WIDTH`, `LOGO_HEIGHT`, and `LOGO_VIEWBOX`. Keep the `pathLength={1}` behaviour in `JoLogo` so the intro can still draw the strokes. Regenerate the PWA/Apple icons and `public/images/og-image.png` after changing the mark.
 
 ### 4. Photography — `public/images`
 
@@ -246,7 +246,7 @@ The included guest stories are clearly labelled as samples in the UI. Replace th
 
 ### 6. Domain
 
-Set `NEXT_PUBLIC_SITE_URL` in Vercel and redeploy. Print new QR codes after the final domain is live.
+Set `NEXT_PUBLIC_SITE_URL` to the final public URL in Vercel or in `.github/workflows/deploy-pages.yml`, then redeploy. Print new QR codes after the final domain is live.
 
 ### 7. PWA icons
 
@@ -408,7 +408,7 @@ The workflow sets `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_BASE_PATH` for this pr
 ## Handoff checklist
 
 - [ ] Confirm phone, WhatsApp, email, address, and hours
-- [ ] Replace the placeholder logo paths
+- [x] Integrate the supplied Jo's logo
 - [ ] Replace food, team, and interior photography
 - [ ] Confirm every menu item and price
 - [ ] Replace sample testimonials with verified reviews

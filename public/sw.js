@@ -1,5 +1,5 @@
 /* Jo's menu PWA cache. Bump CACHE_VERSION when deploying changed assets. */
-const CACHE_VERSION = "jos-menu-v2";
+const CACHE_VERSION = "jos-menu-v3";
 const BASE_PATH = new URL(self.registration.scope).pathname.replace(/\/$/, "");
 const asset = (path) => `${BASE_PATH}${path}`;
 const MENU_CACHE = `${CACHE_VERSION}-menu`;

@@ -1,5 +1,5 @@
 import QRCode from "qrcode";
-import { LOGO_VIEWBOX, logoPathMarkup } from "@/components/logo";
+import { LOGO_HEIGHT, LOGO_WIDTH, LOGO_VIEWBOX, logoPathMarkup } from "@/components/logo";
 
 export const BRAND = {
   forest: "#0B3D2E",
@@ -47,7 +47,7 @@ export function createBrandedQrSvg(url: string, { size = 1024, showLogo = true }
   const logoX = (size - logoBox) / 2;
   const logoY = (size - logoBox) / 2;
   const logoWidth = logoBox * 0.84;
-  const logoHeight = (logoWidth * 110) / 260;
+  const logoHeight = (logoWidth * LOGO_HEIGHT) / LOGO_WIDTH;
   const logoContentX = (size - logoWidth) / 2;
   const logoContentY = (size - logoHeight) / 2;
 
