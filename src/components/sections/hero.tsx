@@ -39,22 +39,22 @@ export function Hero() {
   }, []);
 
   return (
-    <section ref={section} id="top" className="relative overflow-hidden bg-[#FFF8EC] pb-10 pt-28 sm:pt-32 lg:min-h-[100svh] lg:pb-14 lg:pt-36">
-      <div className="pointer-events-none absolute -right-24 top-20 h-[420px] w-[420px] rounded-full bg-[#F2B705]/10 blur-3xl" />
-      <div className="pointer-events-none absolute -left-32 bottom-0 h-[360px] w-[360px] rounded-full bg-[#C8102E]/5 blur-3xl" />
+    <section ref={section} id="top" className="relative overflow-hidden bg-surface pb-10 pt-28 sm:pt-32 lg:min-h-[100svh] lg:pb-14 lg:pt-36">
+      <div className="pointer-events-none absolute -right-24 top-20 h-[420px] w-[420px] rounded-full bg-gold/10 blur-3xl" />
+      <div className="pointer-events-none absolute -left-32 bottom-0 h-[360px] w-[360px] rounded-full bg-red/5 blur-3xl" />
 
       <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.02fr_.98fr] lg:gap-10 lg:px-12">
         <div className="relative z-10">
-          <div className="hero-fade mb-6 inline-flex items-center gap-2 rounded-full border border-[#0B3D2E]/15 bg-white/50 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#0B3D2E] sm:text-[11px]" style={{ animationDelay: "0.15s" }}>
-            <span className="h-1.5 w-1.5 rounded-full bg-[#C8102E]" />
+          <div className="hero-fade mb-6 inline-flex items-center gap-2 rounded-full border border-line/15 bg-surface-raised/50 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-brand-ink sm:text-[11px]" style={{ animationDelay: "0.15s" }}>
+            <span className="h-1.5 w-1.5 rounded-full bg-red-strong" />
             Cameroonian kitchen · Lavington
           </div>
 
-          <h1 className="font-display text-[clamp(3.5rem,8.2vw,7.4rem)] font-medium leading-[0.88] tracking-[-0.055em] text-[#0B3D2E]" aria-label="Cameroonian soul. Nairobi heart.">
+          <h1 className="font-display text-[clamp(3.5rem,8.2vw,7.4rem)] font-medium leading-[0.88] tracking-[-0.055em] text-brand-ink" aria-label="Cameroonian soul. Nairobi heart.">
             {headlineLines.map((line, index) => (
               <span key={line.text} className="block overflow-hidden pb-[0.08em]">
                 <span
-                  className={`hero-rise block ${line.accent ? "italic text-[#C8102E]" : ""}`}
+                  className={`hero-rise block ${line.accent ? "italic text-red-strong" : ""}`}
                   style={{ animationDelay: `${0.22 + index * 0.1}s` }}
                   aria-hidden="true"
                 >
@@ -64,32 +64,32 @@ export function Hero() {
             ))}
           </h1>
 
-          <p className="hero-fade mt-6 max-w-lg text-base leading-relaxed text-[#161616]/70 sm:text-lg" style={{ animationDelay: "0.62s" }}>
+          <p className="hero-fade mt-6 max-w-lg text-base leading-relaxed text-ink/70 sm:text-lg" style={{ animationDelay: "0.62s" }}>
             Bold spices, generous plates, and the kind of hospitality that feels like family. Welcome to {siteConfig.tagline.toLowerCase()}.
           </p>
 
           <div className="hero-fade mt-8 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "0.76s" }}>
             <Magnetic>
-              <Link href="/menu" className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#0B3D2E] px-7 py-4 text-sm font-semibold text-[#FFF8EC] transition-colors hover:bg-[#C8102E]">
+              <Link href="/menu" className="group inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-brand-section px-7 py-4 text-sm font-semibold text-on-brand-section transition-colors hover:bg-red">
                 View menu
                 <ArrowUpRight size={18} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
             </Magnetic>
             <Magnetic>
-              <Link href="#reserve" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-[#0B3D2E]/25 px-7 py-4 text-sm font-semibold text-[#0B3D2E] transition-colors hover:border-[#0B3D2E] hover:bg-white">
+              <Link href="#reserve" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full border border-line/25 px-7 py-4 text-sm font-semibold text-brand-ink transition-colors hover:border-line hover:bg-surface-raised">
                 <Phone size={16} /> Reserve / Call
               </Link>
             </Magnetic>
           </div>
 
-          <div className="hero-fade mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-[#161616]/60" style={{ animationDelay: "0.95s" }}>
-            <span className="inline-flex items-center gap-2"><MapPin size={14} className="text-[#C8102E]" /> {siteConfig.address.line1}, {siteConfig.address.line2}</span>
-            <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-[#0B3D2E]" /> Tue–Sat · 12:30–21:30</span>
+          <div className="hero-fade mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-ink/60" style={{ animationDelay: "0.95s" }}>
+            <span className="inline-flex items-center gap-2"><MapPin size={14} className="text-red" /> {siteConfig.address.line1}, {siteConfig.address.line2}</span>
+            <span className="inline-flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-brand-section" /> Tue–Sat · 12:30–21:30</span>
           </div>
         </div>
 
         <div className="hero-fade relative mx-auto w-full max-w-[590px] lg:mx-0 lg:ml-auto" style={{ animationDelay: "0.3s" }}>
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[190px_190px_28px_28px] bg-[#0B3D2E] sm:rounded-[240px_240px_36px_36px]">
+          <div className="relative aspect-[4/5] overflow-hidden rounded-[190px_190px_28px_28px] bg-brand-section sm:rounded-[240px_240px_36px_36px]">
             <div ref={image} className="absolute -inset-y-[8%] inset-x-0 will-change-transform">
               <Image
                 src="/images/hero-feast.webp"
@@ -100,27 +100,27 @@ export function Hero() {
                 className="object-cover"
               />
             </div>
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0B3D2E]/55 via-transparent to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-[#FFF8EC] sm:p-8">
+            <div className="absolute inset-0 bg-gradient-to-t from-overlay/55 via-transparent to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-on-brand-section sm:p-8">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.25em] text-[#F2B705]">From our table</p>
+                <p className="text-[10px] uppercase tracking-[0.25em] text-gold">From our table</p>
                 <p className="mt-2 font-display text-2xl">Come hungry. Leave family.</p>
               </div>
-              <a href="#signatures" aria-label="Discover signature dishes" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#FFF8EC]/40 transition-colors hover:bg-[#F2B705] hover:text-[#0B3D2E]">
+              <a href="#signatures" aria-label="Discover signature dishes" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-on-brand-section/40 transition-colors hover:bg-gold hover:text-brand-ink">
                 <ArrowDownRight size={20} />
               </a>
             </div>
           </div>
 
-          <div className="float-spice absolute -left-5 top-[16%] hidden text-[#0B3D2E] sm:block lg:-left-12">
+          <div className="float-spice absolute -left-5 top-[16%] hidden text-brand-ink sm:block lg:-left-12">
             <SpiceIllustration className="h-28 w-24" />
           </div>
 
-          <div className="float-plantain absolute -bottom-7 -right-2 hidden w-40 text-[#C8102E] sm:block lg:-right-8">
+          <div className="float-plantain absolute -bottom-7 -right-2 hidden w-40 text-red sm:block lg:-right-8">
             <PlantainIllustration className="h-auto w-full" />
           </div>
 
-          <div className="absolute -right-3 top-6 flex h-24 w-24 rotate-6 items-center justify-center rounded-full bg-[#F2B705] text-center text-[#0B3D2E] shadow-xl sm:-right-5 sm:h-28 sm:w-28">
+          <div className="absolute -right-3 top-6 flex h-24 w-24 rotate-6 items-center justify-center rounded-full bg-gold text-center text-brand-ink shadow-xl sm:-right-5 sm:h-28 sm:w-28">
             <div>
               <p className="font-display text-lg font-semibold leading-none">Authentic</p>
               <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.18em]">Cameroonian</p>
@@ -131,7 +131,7 @@ export function Hero() {
       </div>
 
       <div className="relative mx-auto mt-14 max-w-[1440px] px-5 sm:px-8 lg:mt-16 lg:px-12">
-        <div className="flex items-center justify-between border-t border-[#0B3D2E]/15 pt-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#0B3D2E]/70">
+        <div className="flex items-center justify-between border-t border-line/15 pt-5 text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-ink/70">
           <span>Slow cooked</span><span className="hidden sm:inline">Boldly spiced</span><span>Generously served</span><span className="hidden md:inline">Always welcoming</span>
         </div>
       </div>

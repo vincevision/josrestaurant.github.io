@@ -2,7 +2,7 @@
 
 A production-ready Next.js website and QR digital menu for **Jo's**, a Cameroonian restaurant in Lavington, Nairobi.
 
-The build includes a bespoke SVG logo intro, editorial homepage, animated signature-dish carousel, gallery lightbox, WhatsApp reservation requests, a fast mobile menu with table mode and ordering, offline PWA support, and a printable QR-code studio.
+The build includes a bespoke SVG logo intro, editorial homepage, animated signature-dish carousel, gallery lightbox, WhatsApp reservation requests, a fast mobile menu with table mode and ordering, offline PWA support, a printable QR-code studio, and persistent light/dark themes that follow the device preference until a visitor chooses otherwise.
 
 ---
 
@@ -244,11 +244,15 @@ Initial photo sources are listed in [IMAGE_CREDITS.md](IMAGE_CREDITS.md). These 
 
 Sample guest stories have been removed. Add a testimonials section only after Jo's has supplied verified reviews that can be published with permission.
 
-### 6. Domain
+### 6. Theme — `src/app/globals.css`
+
+Light and dark palettes use semantic CSS variables (`--surface`, `--ink`, `--brand-section`, `--line`, and related tokens) declared under `:root` and `:root[data-theme="dark"]`. Keep new UI colors on these tokens so both themes stay consistent. The theme control is available in the site header, menu header, and QR studio; the selected theme is stored as `jos-theme` in local storage. Printable QR cards intentionally retain the original cream-and-forest brand colors in either screen theme.
+
+### 7. Domain
 
 Set `NEXT_PUBLIC_SITE_URL` to the final public URL in Vercel or in `.github/workflows/deploy-pages.yml`, then redeploy. Print new QR codes after the final domain is live.
 
-### 7. PWA icons
+### 8. PWA icons
 
 If the logo changes, replace:
 
@@ -409,6 +413,7 @@ The workflow sets `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_BASE_PATH` for this pr
 
 - [ ] Confirm phone, WhatsApp, email, address, and hours
 - [x] Integrate the supplied Jo's logo
+- [x] Add persistent light and dark themes
 - [ ] Replace food, team, and interior photography
 - [ ] Confirm every menu item and price
 - [ ] Add verified guest testimonials when available

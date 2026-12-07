@@ -7,6 +7,7 @@ import { PatternDivider } from "@/components/pattern";
 import { createBrandedQrSvg, downloadBlob, downloadSvgPng, svgDataUrl } from "@/lib/qr";
 import { siteConfig } from "@/data/site";
 import { withBasePath } from "@/lib/path";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 type CardSize = "a6" | "a5";
 
@@ -66,50 +67,53 @@ export function QrStudio({
   return (
     <>
       <style>{`@media print { @page { size: ${sheet ? "A4 portrait" : cardSize === "a6" ? "A6 landscape" : "A5 landscape"}; margin: ${sheet ? "8mm" : "0"}; } }`}</style>
-      <main id="main-content" className="min-h-[100svh] bg-[#F6EEDC] px-4 py-10 text-[#161616] sm:px-6 sm:py-14">
+      <main id="main-content" className="min-h-[100svh] bg-surface px-4 py-10 text-ink sm:px-6 sm:py-14">
       <div className="no-print mx-auto max-w-6xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#C8102E]">Jo&apos;s · QR studio</p>
-            <h1 className="mt-3 font-display text-5xl leading-none tracking-[-0.04em] text-[#0B3D2E]">Scan. Browse. Order.</h1>
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#161616]/60">Print a branded table tent or download a high-resolution QR code. Every code points to your live digital menu.</p>
+          <div className="flex items-start gap-4">
+            <div>
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-red-strong">Jo&apos;s · QR studio</p>
+            <h1 className="mt-3 font-display text-5xl leading-none tracking-[-0.04em] text-brand-ink">Scan. Browse. Order.</h1>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-ink/60">Print a branded table tent or download a high-resolution QR code. Every code points to your live digital menu.</p>
+            </div>
+            <ThemeToggle className="border-line/20 text-brand-ink" />
           </div>
-          <div className="rounded-2xl border border-[#0B3D2E]/10 bg-[#FFF8EC] px-4 py-3 text-xs text-[#161616]/60">
-            <p className="font-bold text-[#0B3D2E]">Live menu URL</p>
+          <div className="rounded-2xl border border-line/10 bg-surface-raised px-4 py-3 text-xs text-ink/60">
+            <p className="font-bold text-brand-ink">Live menu URL</p>
             <p className="mt-1 max-w-[280px] break-all">{siteUrl}/menu</p>
           </div>
         </div>
 
-        <div className="mt-8 grid gap-4 rounded-[28px] border border-[#0B3D2E]/10 bg-[#FFF8EC] p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto] lg:items-end">
+        <div className="mt-8 grid gap-4 rounded-[28px] border border-line/10 bg-surface-raised p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto] lg:items-end">
           <label className="form-field">
             <span>Table number · leave 0 for general menu</span>
             <input type="number" min={0} max={30} value={table} onChange={(event) => setTable(Math.max(0, Math.min(30, Number(event.target.value) || 0)))} className="max-w-xs" />
           </label>
           <div className="form-field">
             <span>Card size</span>
-            <div className="flex rounded-xl border border-[#0B3D2E]/15 p-1">
-              {(["a6", "a5"] as CardSize[]).map((size) => <button key={size} type="button" onClick={() => setCardSize(size)} aria-pressed={cardSize === size} className={`rounded-lg px-4 py-2 text-xs font-bold uppercase ${cardSize === size ? "bg-[#0B3D2E] text-[#FFF8EC]" : "text-[#0B3D2E]"}`}>{size}</button>)}
+            <div className="flex rounded-xl border border-line/15 p-1">
+              {(["a6", "a5"] as CardSize[]).map((size) => <button key={size} type="button" onClick={() => setCardSize(size)} aria-pressed={cardSize === size} className={`rounded-lg px-4 py-2 text-xs font-bold uppercase ${cardSize === size ? "bg-brand-section text-on-brand-section" : "text-brand-ink"}`}>{size}</button>)}
             </div>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => setSheet(false)} aria-pressed={!sheet} className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-xs font-bold ${!sheet ? "bg-[#F2B705] text-[#0B3D2E]" : "border border-[#0B3D2E]/15 text-[#0B3D2E]"}`}><QrIcon size={15} /> Single code</button>
-            <button type="button" onClick={() => setSheet(true)} aria-pressed={sheet} className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-xs font-bold ${sheet ? "bg-[#F2B705] text-[#0B3D2E]" : "border border-[#0B3D2E]/15 text-[#0B3D2E]"}`}><Printer size={15} /> Tables 1–30</button>
+            <button type="button" onClick={() => setSheet(false)} aria-pressed={!sheet} className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-xs font-bold ${!sheet ? "bg-gold text-on-gold" : "border border-line/15 text-brand-ink"}`}><QrIcon size={15} /> Single code</button>
+            <button type="button" onClick={() => setSheet(true)} aria-pressed={sheet} className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-xs font-bold ${sheet ? "bg-gold text-on-gold" : "border border-line/15 text-brand-ink"}`}><Printer size={15} /> Tables 1–30</button>
           </div>
         </div>
 
         {!sheet && (
           <div className="no-print mt-4 flex flex-wrap items-center gap-2">
-            <button type="button" onClick={downloadSvg} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#0B3D2E] px-5 py-3 text-xs font-bold text-[#FFF8EC]"><Download size={15} /> Download SVG</button>
-            <button type="button" onClick={downloadPng} disabled={exporting} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#0B3D2E]/20 px-5 py-3 text-xs font-bold text-[#0B3D2E]"><FileImage size={15} /> {exporting ? "Rendering…" : "Download PNG · 2048px"}</button>
-            <button type="button" onClick={copyLink} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#0B3D2E]/20 px-5 py-3 text-xs font-bold text-[#0B3D2E]">{copied ? <Check size={15} /> : <Copy size={15} />} {copied ? "Copied" : "Copy link"}</button>
-            <button type="button" onClick={() => window.print()} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#C8102E] px-5 py-3 text-xs font-bold text-[#FFF8EC]"><Printer size={15} /> Print card</button>
+            <button type="button" onClick={downloadSvg} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-brand-section px-5 py-3 text-xs font-bold text-on-brand-section"><Download size={15} /> Download SVG</button>
+            <button type="button" onClick={downloadPng} disabled={exporting} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line/20 px-5 py-3 text-xs font-bold text-brand-ink"><FileImage size={15} /> {exporting ? "Rendering…" : "Download PNG · 2048px"}</button>
+            <button type="button" onClick={copyLink} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line/20 px-5 py-3 text-xs font-bold text-brand-ink">{copied ? <Check size={15} /> : <Copy size={15} />} {copied ? "Copied" : "Copy link"}</button>
+            <button type="button" onClick={() => window.print()} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#C8102E] px-5 py-3 text-xs font-bold text-on-brand-section"><Printer size={15} /> Print card</button>
           </div>
         )}
 
         {sheet && (
-          <div className="no-print mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#0B3D2E] px-5 py-4 text-[#FFF8EC]">
-            <p className="text-xs leading-relaxed text-[#FFF8EC]/70">30 table codes · A4 portrait · 5 columns × 6 rows</p>
-            <button type="button" onClick={() => window.print()} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#F2B705] px-5 py-2.5 text-xs font-bold text-[#0B3D2E]"><Printer size={15} /> Print table sheet</button>
+          <div className="no-print mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-brand-section px-5 py-4 text-on-brand-section">
+            <p className="text-xs leading-relaxed text-on-brand-section/70">30 table codes · A4 portrait · 5 columns × 6 rows</p>
+            <button type="button" onClick={() => window.print()} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-xs font-bold text-brand-ink"><Printer size={15} /> Print table sheet</button>
           </div>
         )}
       </div>
