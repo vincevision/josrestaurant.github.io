@@ -288,7 +288,7 @@ img {
 .jo-logo-path {
   fill: transparent;
   stroke: currentColor;
-  stroke-width: 2.6;
+  stroke-width: 6;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -296,7 +296,8 @@ img {
 .jo-logo.is-filled .jo-logo-path {
   fill: var(--logo-fill, currentColor);
   stroke: var(--logo-fill, currentColor);
-  transition: fill 500ms ease, stroke 500ms ease;
+  stroke-width: 0;
+  transition: fill 500ms ease, stroke 500ms ease, stroke-width 500ms ease;
 }
 
 .jo-logo.is-drawing .jo-logo-path {
