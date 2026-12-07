@@ -1,5 +1,5 @@
 export const siteUrl = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://josrestaurant.github.io"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://vincevision.github.io/josrestaurant.github.io"
 ).replace(/\/$/, "");
 
 /**

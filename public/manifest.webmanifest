@@ -2,8 +2,8 @@
   "name": "Jo's — Cameroonian Kitchen Nairobi",
   "short_name": "Jo's Menu",
   "description": "Browse Jo's Cameroonian menu and build an order for WhatsApp.",
-  "start_url": "/menu",
-  "scope": "/",
+  "start_url": "./menu/",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#FFF8EC",
@@ -11,19 +11,19 @@
   "categories": ["food", "lifestyle"],
   "icons": [
     {
-      "src": "/icons/icon-192.png",
+      "src": "./icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-512.png",
+      "src": "./icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/icon-maskable-512.png",
+      "src": "./icons/icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -33,7 +33,7 @@
     {
       "name": "View menu",
       "short_name": "Menu",
-      "url": "/menu",
+      "url": "./menu/",
       "description": "Browse Cameroonian dishes at Jo's"
     }
   ]

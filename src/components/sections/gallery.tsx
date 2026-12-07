@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Image from "next/image";
+import { BaseImage as Image } from "@/components/base-image";
 import { useState } from "react";
 import { Reveal } from "@/components/reveal";
 import { SplitText } from "@/components/split-text";

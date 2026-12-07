@@ -4,6 +4,7 @@ import "@fontsource-variable/fraunces";
 import "@fontsource-variable/fraunces/wght-italic.css";
 import "./globals.css";
 import { siteConfig } from "@/data/site";
+import { withBasePath } from "@/lib/path";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -17,9 +18,9 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.legalName }],
   creator: siteConfig.legalName,
   alternates: {
-    canonical: "/",
+    canonical: siteConfig.url,
   },
-  manifest: "/manifest.webmanifest",
+  manifest: withBasePath("/manifest.webmanifest"),
   openGraph: {
     type: "website",
     locale: "en_KE",
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/opengraph-image",
+        url: `${siteConfig.url}/images/og-image.png`,
         width: 1200,
         height: 630,
         alt: "Jo's Cameroonian restaurant in Nairobi",
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Jo's — Taste of Cameroon, in Nairobi",
     description: siteConfig.description,
-    images: ["/opengraph-image"],
+    images: [`${siteConfig.url}/images/og-image.png`],
   },
   robots: {
     index: true,

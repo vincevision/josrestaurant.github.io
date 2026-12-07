@@ -1,18 +1,18 @@
-import { MenuExperience } from "@/components/menu-experience";
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { MenuRoute } from "@/components/menu-route";
+import { siteConfig } from "@/data/site";
 
-type MenuPageProps = {
-  searchParams: Promise<{ table?: string | string[]; q?: string | string[] }>;
+export const metadata: Metadata = {
+  title: "Menu",
+  description: "Explore Jo's Cameroonian menu in Nairobi. Browse starters, mains, soups, grills, sides, desserts, and drinks.",
+  alternates: { canonical: `${siteConfig.url}/menu/` },
 };
 
-function first(value: string | string[] | undefined) {
-  return Array.isArray(value) ? value[0] : value;
-}
-
-export default async function MenuPage({ searchParams }: MenuPageProps) {
-  const params = await searchParams;
-  const rawTable = Number(first(params.table));
-  const tableNumber = Number.isInteger(rawTable) && rawTable >= 1 && rawTable <= 30 ? rawTable : null;
-  const initialQuery = first(params.q) || "";
-
-  return <MenuExperience tableNumber={tableNumber} initialQuery={initialQuery} />;
+export default function MenuPage() {
+  return (
+    <Suspense fallback={<main id="main-content" className="min-h-[100svh] bg-[#FFF8EC] p-6 text-[#0B3D2E]">Loading the menu…</main>}>
+      <MenuRoute />
+    </Suspense>
+  );
 }

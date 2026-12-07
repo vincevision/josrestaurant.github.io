@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { basePath, withBasePath } from "@/lib/path";
 
 export function PwaRegister() {
   const [offlineReady, setOfflineReady] = useState(false);
@@ -10,7 +11,7 @@ export function PwaRegister() {
 
     const register = async () => {
       try {
-        await navigator.serviceWorker.register("/sw.js");
+        await navigator.serviceWorker.register(withBasePath("/sw.js"), { scope: `${basePath}/` });
         await navigator.serviceWorker.ready;
         setOfflineReady(Boolean(navigator.serviceWorker.controller));
       } catch {

@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, ChevronLeft, Flame, Leaf, Minus, Phone, Plus, Search, ShoppingBag, Star, UtensilsCrossed, WifiOff, X } from "lucide-react";
-import Image from "next/image";
+import { BaseImage as Image } from "@/components/base-image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { JoLogo } from "@/components/logo";

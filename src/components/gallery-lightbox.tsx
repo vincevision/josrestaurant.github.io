@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import Image from "next/image";
+import { BaseImage as Image } from "@/components/base-image";
 import { useCallback, useEffect, useRef } from "react";
 
 type GalleryImage = { src: string; alt: string; className: string };
