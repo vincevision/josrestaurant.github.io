@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-KE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#061f18" />
+    <meta name="description" content="Watch Jo's — a 30-second AI-generated celebration of Cameroonian food and hospitality in Nairobi." />
+    <title>Jo's — Restaurant Promo</title>
+    <style>
+      :root { color-scheme: dark; --forest: #061f18; --cream: #fff8ec; --gold: #f2b705; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100svh; background: var(--forest); color: var(--cream); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      main { width: min(1120px, 100%); margin: 0 auto; padding: 48px 20px 56px; }
+      header { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+      .eyebrow { margin: 0 0 8px; color: var(--gold); font-size: 11px; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; }
+      h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(32px, 5vw, 56px); font-weight: 500; letter-spacing: -.04em; }
+      a { color: inherit; text-decoration: none; }
+      .back { flex: none; border: 1px solid rgb(255 248 236 / 25%); border-radius: 999px; padding: 10px 16px; font-size: 13px; font-weight: 700; transition: background .2s, color .2s; }
+      .back:hover { background: var(--gold); color: var(--forest); border-color: var(--gold); }
+      .video-frame { overflow: hidden; border-radius: 24px; background: #000; box-shadow: 0 28px 90px rgb(0 0 0 / 35%); }
+      video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }
+      footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 20px; color: rgb(255 248 236 / 65%); font-size: 13px; }
+      footer strong { color: var(--cream); }
+      @media (max-width: 600px) { main { padding-top: 28px; } header { align-items: start; flex-direction: column; } .video-frame { border-radius: 16px; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">The taste of Cameroon</p>
+          <h1>Jo’s, in motion.</h1>
+        </div>
+        <a class="back" href="./">Back to the restaurant ↗</a>
+      </header>
+      <div class="video-frame">
+        <video controls playsinline preload="metadata" poster="./videos/jos-restaurant-ai-promo-poster.jpg">
+          <source src="./videos/jos-restaurant-ai-promo.mp4" type="video/mp4" />
+          Your browser does not support embedded video. <a href="./videos/jos-restaurant-ai-promo.mp4">Download the promo</a>.
+        </video>
+      </div>
+      <footer>
+        <span><strong>M Square Mall</strong> · Lavington, Nairobi</span>
+        <span>@jos.nairobi · +254 184 650 074</span>
+      </footer>
+    </main>
+  </body>
+</html>
